@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://pixelquest.co.kr/sitemap.xml
