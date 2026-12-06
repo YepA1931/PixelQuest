@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://pixelquest.co.kr/</loc></url>
+<url><loc>https://pixelquest.co.kr/classes.html</loc></url>
+<url><loc>https://pixelquest.co.kr/skills.html</loc></url>
+<url><loc>https://pixelquest.co.kr/bosses.html</loc></url>
+<url><loc>https://pixelquest.co.kr/guide.html</loc></url>
 <url><loc>https://pixelquest.co.kr/play.html</loc></url>
 <url><loc>https://pixelquest.co.kr/privacy.html</loc></url>
 </urlset>
