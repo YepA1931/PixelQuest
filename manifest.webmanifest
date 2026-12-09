@@ -1,5 +1,5 @@
 {
-"name":"픽셀퀘스트","short_name":"픽셀퀘스트","description":"두 직업을 섞어 15개 스테이지를 돌파하는 도트 액션 RPG",
+"name":"픽셀퀘스트","short_name":"픽셀퀘스트","description":"두 직업을 섞어 19개 스테이지를 돌파하는 도트 액션 RPG",
 "start_url":"/play.html","scope":"/","display":"fullscreen","display_override":["fullscreen","standalone"],
 "orientation":"landscape","background_color":"#000000","theme_color":"#000000","lang":"ko",
 "icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
