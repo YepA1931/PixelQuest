@@ -58,8 +58,3 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .stg{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gold);margin-right:6px}
 .tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.tb th{background:var(--bg2);color:var(--gold2)}
 .prose .shots{margin:16px 0}
-
-.cls img{display:block;height:76px;width:auto;margin:0 auto 8px;image-rendering:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-.cl h2 img{height:56px;width:auto;vertical-align:middle;margin-right:10px}
-.splashfig{margin:0 auto;max-width:960px;text-align:center}.splashfig img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}.splashfig figcaption{padding-top:12px;font-size:14px;color:var(--mut)}.splashfig figcaption b{color:var(--fg);display:block}
-.cl h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cl h2 img{margin-right:0}
