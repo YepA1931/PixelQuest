@@ -58,3 +58,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .stg{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gold);margin-right:6px}
 .tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.tb th{background:var(--bg2);color:var(--gold2)}
 .prose .shots{margin:16px 0}
+
+.shots.s3{grid-template-columns:repeat(3,1fr)}@media(max-width:820px){.shots.s3{grid-template-columns:1fr}}
