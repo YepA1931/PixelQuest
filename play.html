@@ -5907,7 +5907,7 @@ else if(t=='clr')h=`<h3>${G.stage>=19?'최후의 보스가 쓰러졌다!':'스�
 else if(t=='dead')h=`<h3>쓰러졌다…</h3>${G.brm?'<p style="color:#ffd34a">스탯 +2 · 스킬 포인트 +1 (1레벨 분량)</p>':''}<button class="m" onclick="retry()">${G.brm?'포인트 찍고 재도전':'스테이지 재도전'}</button>`+HOMEB;
 else if(t=='help'){h=`<h3>게임 설명</h3><div class="hp"><b>목표</b><br>19개 스테이지를 돌파하세요. 몬스터를 처치하면 경험치를 얻고, 2·4·6·8·10·12·14·16·18 스테이지에는 보스가 등장합니다. 스테이지 18의 하데스는 기본 모습과 영혼 모습, 두 단계로 싸워요. 하데스를 쓰러뜨리면 스테이지 19에서 최후의 보스가 기다리고 있어요. 최후의 보스를 쓰러뜨리면 클리어!<br><br><b>조작</b><br>· 왼쪽 조이스틱: 이동<br>· 오른쪽 스킬 버튼 8개: 스킬 사용 (첫째 직업 최대 4개, 둘째 직업 최대 3개 장착)<br>· 일반 공격은 가까운 적에게 자동으로 나갑니다.<br>· PC 키보드: 방향키 이동 · A S D F / Z X C V 스킬 · 1 헤르메스의 축복 · 2 아테나의 가호 · 3 아레스의 분노 · Enter 상점 · ESC 전체메뉴 (메뉴는 방향키+스페이스)<br>· 레벨업으로 얻은 스탯·스킬 포인트는 스테이지를 클리어할 때 성장 화면에서 분배해요. 플레이 중에는 성장 화면을 열 수 없어요.<br><br><b>상점</b><br>· 몬스터를 처치하면 골드를 얻어요. 뒤 액트일수록 더 많이 줘요. 메뉴의 상점(🛒)에서 축복과 부활의 깃털을 살 수 있어요.<br>· 몬스터 약 1.4·2.8·4.1·5.5골드(액트1~4), 보스 약 28골드(보스런 4000골드, AI 동료 모드 약 41골드)<br>· 시작할 때 헤르메스의 축복·아테나의 가호·아레스의 분노를 1개씩 드려요.<br>· 부활의 깃털(15000G): 쓰러지면 자동으로 체력을 가득 채워 부활 · 액트당 1번<br>· 정화의 부적(10000G): 특정 보스의 세뇌를 막아줘요 · 1개에 동료 1명, 최대 3개<br>· 헤르메스의 축복(2000G): 10초 동안 이동속도 2배 · 효과 종료 후 쿨타임 5초<br>· 아테나의 가호(2000G): 10초 동안 받는 피해 50% 감소 · 효과 종료 후 쿨타임 5초<br>· 아레스의 분노(2000G): 10초 동안 공격력 1.5배 · 효과 종료 후 쿨타임 5초<br>· 신의 아이템 버튼은 3개예요. 스킬 버튼 옆의 헤르메스·아테나·아레스 버튼을 누르면 바로 사용돼요. 골드와 아이템은 자동 저장돼요.<br>· 철창 동료: 엑트2~4 중반(스테이지 7·11·15)에 철창에 갇힌 동료가 나와요. 철창을 부수면 동료가 돼요. 내가 고르지 않은 직업이 무작위 순서로 나오고, 동료는 평타와 B티어 스킬 3개를 모두 써요. 체력은 내 기본 체력(스탯 제외)과 같고 공격력은 내 공격력의 1/2이며 내 레벨에 맞춰 강해져요. 쓰러지면 끝이에요. 그 스테이지에서 철창을 부수지 않으면 사라져요. 싱글 플레이와 보스런에서 나와요 (보스런은 스테이지 6·10·14 보스전 중). AI 동료 모드에는 나오지 않아요.<br>· 항아리·상자를 부수면 고기나 빵이 나와요. 다가가면 먹어서 체력이 차요 (고기 20%, 빵 10%). 보스전에 특히 많이 나오고, 일반 스테이지에도 가끔 있어요. AI 동료 모드에서도 나와요.<br>· 직업 조합 시너지: 직업 2개 조합에 따라 스킬을 쓸 때 추가 효과가 발동해요(평타는 제외). 무명은 가장 많이 가져온 직업으로 계산해요. 효과 피해는 평타 수준이고, 평타처럼 스탯이 오를수록 강해져요. 스킬을 쓸 때마다 항상 발동해요.<br>· 전사·성기사 + 법사: 전사·성기사 스킬을 쓰면 항상 검·창에서 빨강·노랑·파랑 엘리멘탈 사슬이 터져요.<br>· 전사·성기사 + 어쌔신: 전사·성기사 스킬을 쓰면 독폭탄이 한 곳에 100% 터져요.<br>· 전사·성기사·어쌔신 + 소환사: 전사·성기사·어쌔신 스킬을 쓰면 항상 해골이 한 마리 늘어요.<br>· 전사·성기사·어쌔신 + 자연술사: 전사·성기사·어쌔신 스킬을 쓰면 항상 작은 자연폭풍이 일어나요.<br>· 어쌔신 + 법사: 어쌔신 스킬을 쓰면 항상 분신이 한 명 나와 불·얼음·번개 폭탄을 광역으로 던져요.<br>· 법사 + 소환사: 해골 주변에 작은 마법진이 생겨 적을 태우고 얼리고 감전시켜요.<br>· 법사 + 자연술사: 자연술사 평타에 불·얼음·번개가 한 발씩 더해져 6발이 번갈아 나가고, 평타가 2배 강해져요.<br>· 상점은 스킬보기에서는 쓸 수 없어요.<br><br><b>직업 선택</b><br>· 처음에 첫 직업을 고르고, 스테이지 1을 클리어하면 두 번째 직업을 고릅니다. 두 직업의 스킬을 함께 쓸 수 있어요.<br>· 법사 · 전사 · 소환사 · 어쌔신 · 자연술사 · 성기사 · 무명 (어떤 직업끼리든 자유롭게 고를 수 있어요)<br>· 무명은 시작할 때 다른 직업 스킬 중 B급 3개 · A급 1개 · S급 1개를 무작위로 가져와요 (전투깃발 제외 · 해골 폭발은 해골 소환이, 엘리멘탈 버스트는 원소소환이 함께 있을 때만 나와요) · 다른 직업과 같은 소환 스킬이 겹치면 소환수가 2배로 쌓여요<br>· 직업마다 고유 버프가 있고, 고른 두 직업의 버프가 모두 적용돼요.<br>· 🎲 랜덤 버튼으로 직업을 무작위로 고를 수도 있어요.<br><br><b>성장</b><br>· 레벨업: 스탯 포인트 +2, 스킬 포인트 +1, 체력 30% 회복<br>· 보스 처치 스킬 포인트: 액트 중간 보스 +1, 액트 마지막 보스 +2 / +3 / +4 / +5 (액트1~4), 하데스 +2, 하데스 영혼 +6 (일반 스테이지는 없음)<br>· 시작할 때 스탯 포인트 5점과 스킬 포인트 6점을 드려요.<br>· 스킬 레벨을 올리면 범위·개수·위력이 강해집니다.<br>· 스킬 칸은 직업당 3개이고, 스테이지 8부터 첫째 직업만 4개로 늘어납니다. 둘째 직업은 스킬 5개 중 3개만 고를 수 있어요.<br>· 데미지 스탯: 법사·소환사·자연술사는 지능+체력, 전사는 힘+체력, 성기사는 힘 또는 민첩+체력, 어쌔신은 민첩+체력 (소환사를 뺀 나머지는 체력 효과가 절반)<br><br><b>스킬 등급</b><br>· B급 스킬은 처음부터, A급은 스테이지 5, S급은 스테이지 10부터 배울 수 있어요.<br>· 스킬 최대 레벨은 스테이지가 오를수록 열립니다. (일반: 스테이지 3→5 · 5→8 · 8→10)<br>· A급 최대 레벨: 스테이지 5부터 4, 7부터 7, 9부터 9, 11부터 10<br>· S급 최대 레벨: 스테이지 10부터 3, 12부터 6, 13부터 9, 14부터 10<br><br><b>보스런</b><br>· 타이틀의 보스런을 고르면 보스 8마리에 이어, 하데스(2단계)와 최후의 보스가 기다리는 최종 라운드까지, 총 9연전을 싸워요.<br>· 보스를 쓰러뜨릴 때마다 레벨이 올라요: 4 → 8 → 12 → 16 → 20 → 26 → 30 → 33<br>· 보스 사이에 스킬·스탯 포인트를 직접 분배하며, 쓰러지면 1레벨 분량(스탯 +2, 스킬 +1)을 찍고 재도전해요. 보스를 쓰러뜨릴 때마다 자동 저장돼요.<br><br><b>팁</b><br>· 보스의 공격 범위 표시(빨간 원)를 보고 피하세요.<br>· 진행 상황은 자동 저장되고, 시작 화면의 불러오기에서 이어하기를 할 수 있어요. 싱글·보스런·AI 동료 모드는 각각 따로 저장돼요.<br>· 🌐 버튼으로 언제든 언어를 바꿀 수 있어요.</div><button class="m" onclick="G.menu='t';ui()">닫기</button>`}
 else if(t=='pv'){h=pvHtml()}else if(t=='ld'){h=ldHtml()}
-else if(t=='t'&&!window.__ttlGo){h=`<div class="tart" onclick="window.__ttlGo=1;ui()"><div class="tb" style="background-image:url(${window.__TTA})"></div><div class="tf"><img src="${window.__TTA}"></div></div>`}else if(t=='t'){const ch=['mage','warrior','summoner','assassin','naturist','paladin','formless'].map((c,i)=>`<img src="${(window.titleHero&&titleHero(c)||(c=='formless'?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':hum('t'+c,CP[c],c,c,null,0,0).toDataURL()))}" style="animation-delay:${i*.15}s">`).join('');h=`<style>#ov{background:linear-gradient(rgba(0,0,0,.84),rgba(0,0,0,.92)),url(${window.__TTA}) center/cover no-repeat!important}</style><div class="ttl">픽셀퀘스트</div><div class="chars tc">${ch}</div>`+`<button class="m" onclick="fresh()">게임 시작</button><button class="m" onclick="G.menu='ld';ui()" style="background:#3a3a5a">불러오기<small>싱글 · 보스런 · AI 동료</small></button>`+`<button class="m" onclick="brStart()" style="background:#5a2a3a">보스런<small>보스만 연속 도전 · 9연전</small></button><button class="m" onclick="MP.botStart(1)" style="background:#2a4a5a">AI 동료 1명<small>랜덤 2클래스 · 난이도 ×2</small></button><button class="m" onclick="pvOpen()" style="background:#2a3f5a">스킬보기<small>직업별 스킬 10개 체험</small></button><button class="m" onclick="G.menu='help';ui()" style="background:#2a2a44">게임 설명</button><button class="m" onclick="G.lp='t';menu('lang')" style="background:#2a2a44">🌐 Language / 언어</button><div style="flex:0 0 100%;height:56px"></div><div class="sub" style="opacity:.35;font-size:10px;position:fixed;left:10px;bottom:6px;text-align:left;flex:none;z-index:31">빌드 1324-2P-00983</div>`}
+else if(t=='t'&&!window.__ttlGo){h=`<div class="tart" onclick="window.__ttlGo=1;ui()"><div class="tb" style="background-image:url(${window.__TTA})"></div><div class="tf"><img src="${window.__TTA}"></div></div>`}else if(t=='t'){const ch=['mage','warrior','summoner','assassin','naturist','paladin','formless'].map((c,i)=>`<img src="${(window.titleHero&&titleHero(c)||(c=='formless'?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':hum('t'+c,CP[c],c,c,null,0,0).toDataURL()))}" style="animation-delay:${i*.15}s">`).join('');h=`<style>#ov{background:linear-gradient(rgba(0,0,0,.84),rgba(0,0,0,.92)),url(${window.__TTA}) center/cover no-repeat!important}</style><div class="ttl">픽셀퀘스트</div><div class="chars tc">${ch}</div>`+`<button class="m" onclick="fresh()">게임 시작</button><button class="m" onclick="G.menu='ld';ui()" style="background:#3a3a5a">불러오기<small>싱글 · 보스런 · AI 동료</small></button>`+`<button class="m" onclick="brStart()" style="background:#5a2a3a">보스런<small>보스만 연속 도전 · 9연전</small></button><button class="m" onclick="MP.botStart(1)" style="background:#2a4a5a">AI 동료 1명<small>랜덤 2클래스 · 난이도 ×2</small></button><button class="m" onclick="pvOpen()" style="background:#2a3f5a">스킬보기<small>직업별 스킬 10개 체험</small></button><button class="m" onclick="G.menu='help';ui()" style="background:#2a2a44">게임 설명</button><button class="m" onclick="G.lp='t';menu('lang')" style="background:#2a2a44">🌐 Language / 언어</button><div style="flex:0 0 100%;height:56px"></div><div class="sub" style="opacity:.35;font-size:10px;position:fixed;left:10px;bottom:6px;text-align:left;flex:none;z-index:31">빌드 1324-2P-00985</div>`}
 else if(t=='win'){const cmh=(G.mc&&G.mc.length)?`${G.mc.map((r,i)=>`<img src="${(window.titleHero&&titleHero(r.c)||hum('wm'+r.c+i,CP[r.c],r.c,r.c,null,0,0).toDataURL())}" style="animation-delay:${.4+i*.2}s">`).join('')}`:'',nm=G.cls.map(c=>CL[c].n).join(' + '),ch=G.cls.map((c,i)=>`<img src="${(window.titleHero&&titleHero(c)||hum('w'+c+i,CP[c],c,c,null,0,0).toDataURL())}" style="animation-delay:${i*.2}s">`).join('');h=`<div class="ttl" style="font-size:30px">ENDING</div><div class="chars">${ch}${cmh}</div><h3 class="fi" style="animation-delay:.3s">최후의 보스가 쓰러졌다!</h3><p class="fi" style="animation-delay:.8s">어둠에 잠겼던 던전들이 평화를 되찾았다.</p><p class="fi" style="animation-delay:1.3s">영웅들의 이야기는 이제 전설이 되어 남는다…</p><p class="fi" style="animation-delay:1.8s;font-size:13px;opacity:.8;margin:8px 0">직업: ${nm} · 최종 레벨: ${G.lv}</p><button class="m fi" style="animation-delay:.9s" onclick="location.reload()">타이틀로</button>`}
 ov.innerHTML=h}
 function pickRand(){const L=Object.keys(CL).filter(c=>!G.cls.includes(c)&&!MP.oth().includes(c)&&!(G.cls[0]&&((!DEVM&&false&&G.cls[0]=='summoner'&&c=='naturist')||(!DEVM&&false&&G.cls[0]=='naturist'&&c=='summoner')||(!DEVM&&false&&G.cls[0]=='warrior'&&c=='paladin')||(!DEVM&&false&&G.cls[0]=='paladin'&&c=='warrior'))));pick(L[Math.random()*L.length|0])}
@@ -7435,7 +7435,7 @@ function landLvHtml(){
    r+=`<div class="kr${lk?' lk':''}"><span><img class="sli" src="${SKI[c][k]}">${nm} Lv${G.sl[i]} ${lk?`<small style="color:#f66">🔒 스테이지${rq} 필요</small>`:(G.sl[i]>=smaxI(i)&&G.sl[i]<10?`<small style="color:#fa4">🔒 레벨 ${G.sl[i]+1} · ${lvRq(i,G.sl[i]+1)} 필요</small>`:'')}<small style="color:#ffd34a;${lk?'display:none':''}">${info}</small>${full?' (슬롯 가득)':''}</span><button onclick="sk(${i})" ${G.kp&&G.sl[i]<smaxI(i)&&!full&&!lk?'':'disabled'}>+</button></div>`}
   return `<div>${r}</div>`};
  return `<div class="lv2"><div class="lvh"><span>레벨 ${G.lv}</span><span>⚔ 공격력 ${ba}</span><span style="color:#fff">스탯 ${G.sp}점 · 스킬 ${G.kp}점</span></div><div class="lvb">${G.cls.map(c=>`<span>✦ ${CL[c].n} 버프: ${BT[c]}</span>`).join('')}</div><div class="lvs">${['s','d','i','h'].map(k=>`<div class="sr"><span>${ST[k]} ${G.stat[k]}</span>${k=='h'&&G.stat.h>=30?'<span style="color:#ffd34a;font-size:12px;font-weight:700">MAX</span>':`<button onclick="up('${k}')" ${G.sp?'':'disabled'}>+</button>`}</div>`).join('')}</div><div class="lvc">${col(0)}${col(1)}</div><div class="lvf"><button class="m" onclick="closeM()">확인</button></div></div>`}
-var ui2=ui;ui=function(){if(G.menu=='lv'&&MP.local&&MP.on){var f=function(){ov.style.display='flex';ov.className='';ov.innerHTML=landLvHtml();_relang&&_relang()};if(MP.mc)MP.run(MP.mc,f);else f();MP.geo();return}if(G.menu=='lv'&&landOn()&&(!MP.on||MP.bots)&&!MP.local){ov.style.display='flex';ov.className='';ov.innerHTML=landLvHtml();_relang&&_relang();return}if(G.menu=='gm'){ov.style.display='flex';ov.className='';ov.innerHTML=`<h3>메뉴</h3><button class="m" onclick="gmDo(1)">⚔ 스탯 · 스킬 선택</button>${pqOn()?'<button class="m" onclick="pqShopOpen(0,1)">🛒 상점</button>':''}<button class="m" onclick="gmDo(2)">🌐 언어 변경</button><button class="m" onclick="gmDo(3)">${MUT?'🔇 소리 켜기':'🔊 소리 끄기'}</button><button class="m" onclick="gmDo(6)">${window.GFXON?'✨ 화면 효과 끄기':'✨ 화면 효과 켜기'}</button><button class="m" onclick="gmDo(4)">🏠 시작화면으로</button>${G.prac?'<button class="m" onclick="gmDo(5)">◀ 스킬 체험 나가기</button>':''}<button class="m" onclick="closeM()">← 돌아가기</button>`;_relang&&_relang();return}ui2()};
+var ui2=ui;ui=function(){if(G.menu=='lv'&&MP.local&&MP.on){var f=function(){ov.style.display='flex';ov.className='';ov.innerHTML=landLvHtml();_relang&&_relang()};if(MP.mc)MP.run(MP.mc,f);else f();MP.geo();return}if(G.menu=='lv'&&landOn()&&(!MP.on||MP.bots)&&!MP.local){ov.style.display='flex';ov.className='';ov.innerHTML=landLvHtml();_relang&&_relang();return}if(G.menu=='gm'){ov.style.display='flex';ov.className='';ov.innerHTML=`<h3>메뉴</h3><button class="m" onclick="gmDo(1)">⚔ 스탯 · 스킬 선택</button>${pqOn()?'<button class="m" onclick="pqShopOpen(0,1)">🛒 상점</button>':''}<button class="m" onclick="gmDo(2)">🌐 언어 변경</button><button class="m tgb${MUT?'':' on'}" onclick="gmDo(3)"><span>🔊 소리</span><i class="tg${MUT?'':' on'}">${MUT?'OFF':'ON'}</i></button><button class="m tgb${window.GFXON?' on':''}" onclick="gmDo(6)"><span>✨ 화면 효과</span><i class="tg${window.GFXON?' on':''}">${window.GFXON?'ON':'OFF'}</i></button><button class="m" onclick="gmDo(4)">🏠 시작화면으로</button>${G.prac?'<button class="m" onclick="gmDo(5)">◀ 스킬 체험 나가기</button>':''}<button class="m" onclick="closeM()">← 돌아가기</button>`;_relang&&_relang();return}ui2()};
 window.gmDo=function(n){if(n==1)menu('lv');else if(n==2){G.lp='gm';menu('lang')}else if(n==3){audioInit();MUT=!MUT;setMute();ui()}else if(n==4)location.reload();else if(n==5){closeM();pracExit()}else if(n==6){window.GFXON=!window.GFXON;try{localStorage.setItem('pq_gfx',window.GFXON?'1':'0')}catch(e){}ui()}};
 })();
 
@@ -7783,13 +7783,116 @@ const BM=[62,0,0,63,0,0,66,0, 67,0,66,0,63,0,62,0, 70,0,69,0,66,0,67,0, 66,63,62
 const BB=fl([[38,0,38,38,0,38,39,0],[38,0,38,38,0,38,41,0],[43,0,43,43,0,43,39,0],[38,0,38,38,0,39,38,37]]),BAU=[74,75,78,74];
 let lastMode=-9;
 window.BGF=null;
-bgTick=function(){if(!AC||AC.state!='running')return;ensure();const f=window.BGF,mode=f==2?-1:(f==null?((G&&G.boss)?1:0):f);if(mode!==lastMode){lastMode=mode;bgStep=0;bgNext=AC.currentTime+.08}if(mode<0){bgNext=AC.currentTime+.2;return}if(bgNext<AC.currentTime)bgNext=AC.currentTime+.05;
-while(bgNext<AC.currentTime+.3){const t=bgNext;
-if(mode==0){const sd=.14,st=bgStep%56,p=st%7,bar=(st/7)|0;const l=NM[st],b=NB_[st];if(l)lyre(l,sd*3.6,.12,t,BGb);if(b){lyre(b,sd*3,.1,t,BGb);tnA(t,mf(b),mf(b),sd*2.6,'sine',.05,0,BGb)}if(p==0&&NAU[bar])aulos(NAU[bar],sd*6.8,.03,t,BGb);if(st%28==0){pad(50,28*sd,.05,t,BGb);pad(57,28*sd,.03,t,BGb)}
-if(p==0)dum(t,.22);else if(p==3)tek(t,.1);else if(p==5)dum(t,.12);else if(p==2||p==6)tek(t,.05);if(p%2)hat(t,.03);bgNext+=sd}
-else{const sd=.115,st=bgStep%32,p=st%8,bar=(st/8)|0;const l=BM[st],b=BB[st];if(l)lyre(l,sd*3,.1,t,BGb);if(b){lyre(b,sd*2.4,.17,t,BGb);tnA(t,mf(b),mf(b),sd*2.2,'sine',.12,0,BGb)}if(p==0)aulos(BAU[bar],sd*7.7,.038,t,BGb);if(st==0){pad(38,32*sd,.12,t,BGb);pad(45,32*sd,.06,t,BGb)}
-if(p==0){timp(t,.24);dum(t,.36)}else if(p==3)dum(t,.2);else if(p==4)dum(t,.32);else if(p==2||p==6)tek(t,.12);else if(p==7)tek(t,.06);if(p%2)hat(t,.035);bgNext+=sd}
-bgStep++}};
+// ===== BGM2: 필드(모험·웅장, 1분 루프) + 보스(체력 3단계, 내 체력 낮으면 심장박동) =====
+window.BG2=window.BG2||{hp:1,my:1};
+function horn(m,d,v,t0,dest,br){br=br||1;const f=mf(m),o1=AC.createOscillator(),o2=AC.createOscillator(),lfo=AC.createOscillator(),lg=AC.createGain(),g2=AC.createGain(),lp=AC.createBiquadFilter(),g=AC.createGain();
+o1.type='sawtooth';o2.type='square';o1.frequency.value=f;o2.frequency.value=f*1.003;g2.gain.value=.3;lfo.frequency.value=5.2;lg.gain.value=7;lfo.connect(lg);lg.connect(o1.detune);lg.connect(o2.detune);
+lp.type='lowpass';lp.Q.value=1.1;lp.frequency.setValueAtTime(f*1.5*br,t0);lp.frequency.linearRampToValueAtTime(Math.min(3800,f*4.5)*br,t0+.1);
+o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.06);g.gain.setValueAtTime(v,t0+Math.max(.07,d-.09));g.gain.exponentialRampToValueAtTime(.001,t0+d);g.connect(dest);
+o1.start(t0);o2.start(t0);lfo.start(t0);const e=t0+d+.03;o1.stop(e);o2.stop(e);lfo.stop(e)}
+function strs(notes,d,v,t0,dest,lpf,att){att=att||.3;notes.forEach(m=>{const f=mf(m);[-7,7].forEach(dt=>{const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;lp.type='lowpass';lp.frequency.value=lpf||1500;
+g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+att);g.gain.setValueAtTime(v,t0+Math.max(att+.02,d-.25));g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(lp);lp.connect(g);g.connect(dest);o.start(t0);o.stop(t0+d+.03)})})}
+function flute(m,d,v,t0){const f=mf(m);tnA(t0,f,f,d,'sine',v,0,BGb,.04);tnA(t0,f*2,f*2,d,'triangle',v*.25,0,BGb,.04)}
+function snr(t0,v){nzA(t0,.14,v,1800,900,.9,'bandpass',BGb);tnA(t0,230,150,.08,'triangle',v*.5,0,BGb)}
+function crash(t0,v){nzA(t0,.9,v,5200,3600,.6,'highpass',BGb)}
+function tom(t0,v,f){tnA(t0,f||150,(f||150)*.6,.16,'sine',v,0,BGb)}
+
+// ======== 새 작곡: 1분 루프, 전 악기 처음부터 끝까지, 32마디 이상 전부 다른 선율(작곡 규칙 + 고정 시드) ========
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CHD={D:{r:38,t:[2,6,9]},C:{r:36,t:[0,4,7]},G:{r:43,t:[7,11,2]},A:{r:45,t:[9,1,4]},Bm:{r:47,t:[11,2,6]},'F#m':{r:42,t:[6,9,1]},
+Dm:{r:38,t:[2,5,9]},Eb:{r:39,t:[3,7,10]},Gm:{r:43,t:[7,10,2]},Bb:{r:46,t:[10,2,5]},F:{r:41,t:[5,9,0]}};
+const RH={r1:[[0,4],[4,2],[6,2],[8,4],[12,4]],r2:[[0,3],[3,1],[4,4],[8,2],[10,2],[12,4]],r3:[[0,2],[2,2],[4,2],[6,2],[8,2],[10,2],[12,4]],r4:[[0,6],[6,2],[8,4],[12,2],[14,2]],
+r5:[[0,2],[2,4],[6,2],[8,2],[10,4],[14,2]],r6:[[0,2],[2,1],[3,1],[4,2],[6,2],[8,4],[12,1],[13,1],[14,2]],r7:[[0,8],[8,4],[12,4]],r8:[[0,4],[4,4],[8,2],[10,2],[12,2],[14,2]],
+r9:[[0,2],[2,2],[4,1],[5,1],[6,2],[8,2],[10,2],[12,2],[14,2]],r10:[[0,2],[2,2],[4,2],[6,2],[8,8]],r11:[[0,8],[8,2],[10,2],[12,4]]};
+const PH=(...k)=>k.map(x=>RH[x]);
+const mkN=(pcs,lo,hi)=>{const a=[];for(let m=lo;m<=hi;m++)if(pcs.indexOf(((m%12)+12)%12)>=0)a.push(m);return a};
+const nIdx=(a,m)=>{let bi=0,bd=999;for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-m);if(d<bd){bd=d;bi=i}}return bi};
+function gen(S){const R=rng(S.seed),B=S.bars,n=B*16,T={bars:B,sd:60/S.bpm/4,mel:new Array(n),ctr:new Array(n),arp:new Array(n),bass:new Array(n),pad:new Array(n),ev:[]};
+let prev=S.start,lastR=-1;
+for(let bar=0;bar<B;bar++){const cn=S.chords[bar],C=CHD[cn],N=mkN(S.scale(cn),S.lo,S.hi),tones=N.filter(m=>C.t.indexOf(((m%12)+12)%12)>=0),ctr=S.center(bar),hk=S.hooks[bar%8];
+ let rh,offs=null;if(hk){rh=hk.rhy;offs=hk.off}else{const pool=(bar%4==3)?S.cad:S.norm;let ri;do{ri=(R()*pool.length)|0}while(ri==lastR&&pool.length>1);lastR=ri;rh=pool[ri]}
+ if(offs){let i0=nIdx(tones.length?tones:N,ctr);const base=nIdx(N,(tones.length?tones:N)[i0]);rh.forEach((s,k)=>{let i=Math.max(0,Math.min(N.length-1,base+(offs[k]||0)));const m=N[i];T.ev.push([bar*16+s[0],m,s[1]]);prev=m})}
+ else rh.forEach((s,k)=>{let m;const last=k==rh.length-1&&bar%8==7;
+  if(last){const c2=tones.filter(x=>((x%12)+12)%12==C.r%12||((x%12)+12)%12==(C.r+7)%12);const cc=c2.length?c2:tones;m=cc[nIdx(cc,ctr)]}
+  else if(s[0]%4==0){const goal=prev+(ctr-prev)*.4;const sorted=tones.slice().sort((a,b)=>Math.abs(a-goal)-Math.abs(b-goal));const q=R();m=sorted[Math.min(sorted.length-1,q<.6?0:q<.9?1:2)];if(m==prev&&sorted.length>1&&s[1]<4)m=sorted[1]}
+  else{const i=nIdx(N,prev);const dir=R()<.62?(ctr>prev?1:-1):(R()<.5?1:-1);const q=R(),stp=q<.72?1:q<.93?2:3;m=N[Math.max(0,Math.min(N.length-1,i+dir*stp))]}
+  T.ev.push([bar*16+s[0],m,s[1]]);prev=m})}
+T.ev.forEach(e=>{(T.mel[e[0]]=T.mel[e[0]]||[]).push([e[1],e[2]])});
+const at=st=>{let m=T.ev[0][1];for(const e of T.ev){if(e[0]<=st)m=e[1];else break}return m};
+for(let bar=0;bar<B;bar++){const cn=S.chords[bar],C=CHD[cn],nxt=CHD[S.chords[(bar+1)%B]];
+ [0,8].forEach(s=>{const mm=at(bar*16+s),lo=mkN(C.t,58,77),tg=mm-8;const m=lo[nIdx(lo,tg)];T.ctr[bar*16+s]=[m,8]});
+ const AT=mkN(C.t,S.arpLo||55,S.arpHi||76),pat=[[0,1,2,3,2,1,2,3],[3,2,1,0,1,2,3,2],[0,2,1,3,2,4,3,1],[0,1,0,2,1,3,2,4]][(R()*4)|0];
+ for(let k=0;k<8;k++)T.arp[bar*16+k*2]=AT[pat[k]%AT.length];
+ const BP=S.bass[(R()*S.bass.length)|0];BP.forEach(x=>{const f=x[1]==-1?(nxt.r-C.r>0?nxt.r-C.r-1:nxt.r-C.r+1):x[1];T.bass[bar*16+x[0]]=[C.r+f,x[2]]});
+ const pd=C.t.map(pc=>{let m=48+pc;while(m<57)m+=12;while(m>69)m-=12;return m}).sort((a,b)=>a-b);T.pad[bar*16]=pd}
+return T}
+const B1=[[0,0,3],[3,0,1],[4,7,2],[6,12,2],[8,0,3],[11,0,1],[12,7,2],[14,12,2]],B2=[[0,0,2],[2,12,2],[4,7,2],[6,12,2],[8,0,2],[10,12,2],[12,7,2],[14,5,2]],B3=[[0,0,4],[4,0,2],[6,7,2],[8,12,3],[11,7,1],[12,0,2],[14,7,1],[15,-1,1]];
+const BL1=[[0,0,8],[8,7,4],[12,0,4]],BL2=[[0,0,2],[2,0,2],[4,0,2],[6,7,2],[8,0,2],[10,0,2],[12,0,2],[14,12,2]],BL3=[[0,0,1],[1,0,1],[2,12,1],[3,0,1],[4,0,1],[5,0,1],[6,12,1],[7,7,1],[8,0,1],[9,0,1],[10,12,1],[11,0,1],[12,0,1],[13,7,1],[14,12,1],[15,-1,1]];
+const DM=['D','A','Bm','F#m','G','C'];
+const FS={seed:7741,bpm:128,bars:32,start:78,lo:67,hi:91,arpLo:57,arpHi:76,
+chords:['D','C','G','D','D','A','Bm','A',  'Bm','G','D','A','Bm','G','A','A',  'D','F#m','G','A','D','C','G','A',  'G','A','Bm','F#m','G','D','A','A'],
+scale:c=>c=='C'?[2,4,6,7,9,11,0]:[2,4,6,7,9,11,1],center:b=>[77,83,79,86][b>>3]+2.2*Math.sin(b*1.3),
+norm:PH('r3','r5','r6','r8','r1','r9','r2'),cad:PH('r7','r1','r4','r11'),bass:[B1,B2,B3],
+hooks:{0:{rhy:RH.r2,off:[0,2,1,3,2,0]},4:{rhy:[[0,2],[2,2],[4,4],[8,3],[11,1],[12,4]],off:[3,2,1,2,4,2]}}};
+const BS={scale:c=>c=='A'?[1,2,3,6,7,9,10,0]:[2,3,5,7,9,10,0],lo:62,hi:88,arpLo:50,arpHi:72,start:74,
+hooks:{0:{rhy:[[0,4],[4,2],[6,2],[8,4],[12,4]],off:[0,1,0,-1,0]},4:{rhy:[[0,2],[2,2],[4,4],[8,4],[12,4]],off:[2,1,0,1,0]}}};
+const S8=[['Dm','Eb','Dm','A','Dm','Bb','C','A'],['Gm','Dm','Eb','A','Dm','F','Eb','A'],['Dm','Eb','Gm','A','Bb','C','Eb','A'],['Dm','C','Bb','A','Gm','Eb','Dm','A'],['Dm','Eb','F','Eb','Dm','C','Bb','A']];
+function bossSpec(i){const nsec=[4,4,5][i],ch=[].concat(...S8.slice(0,nsec));
+return Object.assign({},BS,{seed:[911,2203,4817][i],bpm:[120,140,168][i],bars:nsec*8,chords:ch,center:b=>[74,79,82][i]+[3,4,5][i]*Math.sin(b*1.1)+(b%8==7?2:0),
+norm:[PH('r4','r7','r1','r5','r10','r11'),PH('r1','r3','r5','r8','r2','r10'),PH('r3','r6','r9','r5','r8','r6')][i],cad:[PH('r7','r11'),PH('r7','r1','r4'),PH('r1','r4','r7')][i],bass:[[BL1],[BL2],[BL3]][i]})}
+const TR={f:gen(FS),b:[0,1,2].map(i=>gen(bossSpec(i)))};
+
+function fieldStep(t,n){const T=TR.f,sd=T.sd,gs=n%(T.bars*16),bar=gs>>4,p=gs&15,cn=FS.chords[bar],C=CHD[cn];
+if(T.pad[gs])strs(T.pad[gs],16*sd,.042,t,BGb,1500,.25);
+const me=T.mel[gs];if(me)me.forEach(x=>{lyre(x[0],x[1]*sd*.95,.13,t,BGb);if(x[1]>=3)flute(x[0]+12,x[1]*sd*.9,.04,t);horn(x[0]-12,x[1]*sd*.95,.035,t,BGb,.6)});
+if(T.ctr[gs])aulos(T.ctr[gs][0],8*sd*.95,.035,t,BGb);
+if(T.arp[gs])lyre(T.arp[gs],sd*2.4,.04,t,BGb);
+const bs=T.bass[gs];if(bs){lyre(bs[0],bs[1]*sd*.95,.15,t,BGb);tnA(t,mf(bs[0]),mf(bs[0]),bs[1]*sd*.9,'sine',.07,0,BGb)}
+// drums (전 악기 처음부터)
+const fill=bar%4==3,sec=bar%8==0;
+if(p==0||p==4||p==8||p==12)dum(t,p==0?.34:.26);if(p==10&&(bar&1))dum(t,.14);
+if(p==4||p==12)snr(t,.15);if(fill&&p>=12)snr(t+(p-12)*0,.05+.02*(p-12));if(fill&&p>=12&&p%2==0)tom(t,.12,170-(p-12)*14);
+hat(t,p%2?.015:.03);if(p%4==2)nzA(t,.05,.03,5000,4200,1,'bandpass',BGb);
+if(p==0&&bar%4==0)timp(t,.24);if(p==0&&sec)crash(t,.07);
+return sd}
+
+let bSt=0,bBase=16;window.BG2.stage=0;
+function bossStep(t,n){const sd0=TR.b[0].sd;
+if(n<16){if(n==0){tnA(t,50,110,16*sd0,'sawtooth',.05,320,BGb,3);strs([50,57,62],16*sd0,.06,t,BGb,700,1.5)}
+ if(n%4==0)timp(t,.22+.02*n);if(n==15){timp(t,.4);dum(t,.4);crash(t,.07)}return sd0}
+const h=window.BG2.hp,want=h>.66?0:h>.33?1:2;if(n==16){bSt=want;bBase=n}else if(want!=bSt&&((n-bBase)&15)==0){bSt=want;bBase=n}window.BG2.stage=bSt;
+const T=TR.b[bSt],sd=T.sd,gs=(n-bBase)%(T.bars*16),bar=gs>>4,p=gs&15,cn=bossChords[bSt][bar],CC=CHD[cn];window.BG2.bar=bar+1;window.BG2.bars=T.bars;
+const v=[.07,.08,.09][bSt];
+if(T.pad[gs]){strs(T.pad[gs],16*sd,[.05,.055,.065][bSt],t,BGb,700+bSt*300,.35);if(bar%2==0)strs([38,45],32*sd,.05,t,BGb,380,1)}
+const me=T.mel[gs];if(me)me.forEach(x=>{horn(x[0],x[1]*sd*.95,v,t,BGb,.7);lyre(x[0],x[1]*sd*.95,.06+bSt*.01,t,BGb);if(bSt==2)horn(x[0]-12,x[1]*sd*.95,.05,t,BGb,.6)});
+if(T.ctr[gs])aulos(T.ctr[gs][0]-12,8*sd*.95,.03,t,BGb);
+if(T.arp[gs])strs([T.arp[gs]],sd*(bSt==0?3:2),[.025,.03,.04][bSt],t,BGb,2000,.01);
+const bs=T.bass[gs];if(bs){lyre(bs[0],bs[1]*sd*.95,.17,t,BGb);tnA(t,mf(bs[0]),mf(bs[0]),bs[1]*sd*.9,'sine',.12,0,BGb)}
+const fill=bar%4==3,r=CC.r;
+if(bSt==0){if(p==0)timp(t,bar%2?.2:.32);if(p==8)timp(t,.16);if(p==0||p==10)dum(t,.3);if(p==12&&bar%2)snr(t,.12);if(p==14&&fill)tom(t,.12,120);if(p%4==2)hat(t,.02);
+ if(p==0&&bar%8==0)crash(t,.07);if(bar%8==7&&p>=8)tnA(t,200+(p-8)*60,260+(p-8)*60,.2,'sawtooth',.03+.004*(p-8),900,BGb)}
+else if(bSt==1){if(p==0||p==4||p==8||p==12)dum(t,p==0?.34:.28);if(p==10)dum(t,.14);if(p==4||p==12)snr(t,.14);hat(t,p%2?.02:.03);if(p==14)nzA(t,.08,.04,4200,3600,1,'bandpass',BGb);
+ if(p==0)timp(t,.26);if(p==0)strs([r+24,r+27],.24,.05,t,BGb,1800,.01);if(fill&&p>=12)tom(t,.13,170-(p-12)*15);if(p==0&&bar%4==0)crash(t,.07);
+ if(bar%8==7&&p>=8)tnA(t,200+(p-8)*70,260+(p-8)*70,.15,'sawtooth',.04,900,BGb)}
+else{if([0,3,4,7,8,10,12,14].indexOf(p)>=0)dum(t,p==0?.38:.24);if(p==4||p==12||p==15)snr(t,p==15?.09:.17);hat(t,.035);hat(t+sd/2,.02);
+ if(p==0||p==8)timp(t,.3);if(p==0||p==10)strs([r+24,r+27,r+31],.2,.055,t,BGb,2200,.01);if(fill&&p>=8&&p%2==0)tom(t,.14,180-(p-8)*9);if(p==0&&bar%4==0)crash(t,.08);
+ if(bar%8==7&&p>=4&&p%2==0)tnA(t,220+(p-4)*50,300+(p-4)*50,.12,'sawtooth',.045,1200,BGb)}
+return sd}
+const bossChords=[0,1,2].map(i=>[].concat(...S8.slice(0,[4,4,5][i])));
+window.BG2.tracks=TR;
+let hbNext=0;
+function thump(t,k){tnA(t,125,52,.2,'sine',.95*k,0,BGb);tnA(t,190,95,.1,'triangle',.5*k,0,BGb);nzA(t,.05,.22*k,320,140,.8,'lowpass',BGb)}
+window.BG2.thump=thump;
+function heartTick(mode){const m=window.BG2.my;if(mode<0||m>=.3){hbNext=0;return}
+const iv=.55+.4*Math.max(0,Math.min(1,(m-.05)/.25));if(hbNext<AC.currentTime)hbNext=AC.currentTime+.05;
+while(hbNext<AC.currentTime+.3){const t=hbNext;thump(t,1);thump(t+.17,.8);hbNext+=iv}}
+window.BG2.step=function(mode,t,n){return mode==0?fieldStep(t,n):bossStep(t,n)};
+window.BG2.heart=heartTick;
+
+bgTick=function(){if(!AC||AC.state!='running')return;ensure();const f=window.BGF,mode=f==2?-1:(f==null?((G&&G.boss)?1:0):f);if(mode!==lastMode){lastMode=mode;bgStep=0;bgNext=AC.currentTime+.08;hbNext=0;try{BGg.gain.setTargetAtTime(mode==1?.75:.5,AC.currentTime,.05)}catch(_){}}if(mode<0){bgNext=AC.currentTime+.2;return}if(bgNext<AC.currentTime)bgNext=AC.currentTime+.05;
+try{const q=P;window.BG2.my=q&&q.mhp?Math.max(0,q.hp)/q.mhp:1;if(mode==1){const bs=E.find(e=>e.boss&&!e.dead);if(bs){const th=E.reduce((a,e)=>a+(e.boss&&!e.dead?Math.max(0,e.hp):0),0),tmh=G.bmh||bs.mh;window.BG2.hp=Math.min(1,th/tmh)}else window.BG2.hp=1}}catch(_){}
+while(bgNext<AC.currentTime+.3){const t=bgNext;const sd=window.BG2.step(mode,t,bgStep);bgNext+=sd;bgStep++}
+window.BG2.heart(mode)};
 // ---- SFX ----
 const CAST2={
 warrior:k=>{const T=now();nzA(T,.25,.22,500,2400,1.2);tnA(T,120*k,55,.22,'sine',.3);tnA(T+.05,880*k,880*k,.12,'triangle',.05,3000);tnA(T+.05,1480*k,1480*k,.08,'triangle',.03,3000)},
@@ -8177,5 +8280,9 @@ if(!window.__clRe){window.__clRe=1;setTimeout(()=>{window.__clRe=0;try{if(['c','
 if(fb)return fb;try{const cv=hum('p'+c+'_i',CP[c],c,c=='assassin'?null:c,null,0,0),o=document.createElement('canvas');o.width=cv.width||48;o.height=cv.height||44;o.getContext('2d').drawImage(cv,0,0);fb=o.toDataURL();if(fb.length<200)fb=O[c]}catch(e){fb=O[c]}return fb},set(n){}})});
 const st=document.createElement('style');st.textContent='.lg{object-fit:contain;width:40px!important;height:46px!important;margin-top:-23px!important;image-rendering:auto}';document.head.appendChild(st)})();
 (function(){const st=document.createElement('style');st.textContent='.cc img{object-fit:contain!important}.lv2 .ch img,body.loc2 #ov.half .lv2 .ch img{width:28px!important;height:28px!important;object-fit:contain!important}.chars img{object-fit:contain}';document.head.appendChild(st)})();
+(function(){
+const add={en:[['✨ 화면 효과','✨ Visual FX'],['🔊 소리','🔊 Sound']],es:[['✨ 화면 효과','✨ Efectos'],['🔊 소리','🔊 Sonido']],pt:[['✨ 화면 효과','✨ Efeitos'],['🔊 소리','🔊 Som']],ja:[['✨ 화면 효과','✨ 画面エフェクト'],['🔊 소리','🔊 サウンド']],zh:[['✨ 화면 효과','✨ 画面特效'],['🔊 소리','🔊 声音']]};
+try{for(const l in add){I18N[l]=(I18N[l]||[]).concat(add[l])}try{for(const k in _IDX)delete _IDX[k]}catch(e){}try{for(const k in TRC)delete TRC[k]}catch(e){}}catch(e){}
+const st=document.createElement('style');st.textContent='.m.tgb{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px;text-align:left}.m.tgb.on{border-color:#34c759}.tg{position:relative;flex:none;width:78px;height:32px;border-radius:16px;background:#6b7280;color:#fff;font:800 13px/32px sans-serif;font-style:normal;text-align:right;padding:0 11px 0 0;box-sizing:border-box;transition:.15s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:.15s}.tg.on{background:#34c759;text-align:left;padding:0 0 0 11px}.tg.on::after{left:49px}';document.head.appendChild(st)})();
 </script>
 </body></html>
